@@ -32,5 +32,41 @@ deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-security main restricted u
 安装Python的先决条件
 
 <pre>
+apt-get update
 apt-get install build-essential checkinstall
+apt-get install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
+    libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev
 </pre>
+
+下载python离线包
+
+<pre>
+cd /usr/src
+wget https://www.python.org/ftp/python/3.7.9/Python-3.7.9.tgz
+tar -xzvf Python-3.7.9.tgz
+</pre>
+
+编译安装
+
+<pre>
+cd Python-3.7.9
+./configure --enable-optimizations --with-ssl
+make && make altinstall
+</pre>
+
+查看是否安装成功
+`python3.7 -V`
+
+问题：出现ModuleNotFoundError: No module named '_ctypes'解决办法
+<pre>
+apt-get update
+apt-get upgrade
+apt-get dist-upgrade
+apt-get install build-essential python-dev python-setuptools python-pip python-smbus
+apt-get install build-essential libncursesw5-dev libgdbm-dev libc6-dev
+apt-get install zlib1g-dev libsqlite3-dev tk-dev
+apt-get install libssl-dev openssl
+apt-get install libffi-dev
+</pre>
+
+问题：安装完之后可能出现pip没有安装的情况，需要手动安装
