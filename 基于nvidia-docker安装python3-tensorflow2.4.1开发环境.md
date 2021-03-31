@@ -36,6 +36,7 @@ apt-get update
 apt-get install build-essential checkinstall
 apt-get install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
     libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev
+apt-get install liblzma-dev
 </pre>
 
 下载python离线包
