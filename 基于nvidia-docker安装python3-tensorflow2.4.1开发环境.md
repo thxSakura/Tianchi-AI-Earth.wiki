@@ -58,7 +58,9 @@ make && make altinstall
 查看是否安装成功
 `python3.7 -V`
 
-问题：出现ModuleNotFoundError: No module named '_ctypes'解决办法
+## 可能的问题
+
+### 问题1：出现ModuleNotFoundError: No module named '_ctypes'解决办法
 <pre>
 apt-get update
 apt-get upgrade
@@ -70,4 +72,9 @@ apt-get install libssl-dev openssl
 apt-get install libffi-dev
 </pre>
 
-问题：安装完之后可能出现pip没有安装的情况，需要手动安装
+### 问题2：安装完之后可能出现pip没有安装的情况，需要手动安装
+### 问题3：apt-get公司网络可能需要代理
+<pre>
+Acquire::http::proxy "http://10.167.251.83:8080";
+Acquire::https::proxy "https://10.167.251.83:8080";
+</pre>
