@@ -74,6 +74,7 @@ apt-get install libffi-dev
 
 ### 问题2：安装完之后可能出现pip没有安装的情况，需要手动安装
 ### 问题3：apt-get公司网络可能需要代理
+创建`apt.conf`，拷贝到`/etc/apt`
 <pre>
 Acquire::http::proxy "http://10.167.251.83:8080";
 Acquire::https::proxy "https://10.167.251.83:8080";
